@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hisaab — Split Smart, Keep Friends</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f4ee;
+            --surface: #ffffff;
+            --ink: #171717;
+            --muted: #57534e;
+            --yellow: #fde047;
+            --mint: #86efac;
+            --coral: #fda4af;
+            --sky: #7dd3fc;
+            --lavender: #d8b4fe;
+            --border: 2px solid #171717;
+            --shadow: 5px 5px 0px #171717;
+            --shadow-sm: 3px 3px 0px #171717;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(#d6d3cb 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--ink);
+            min-height: 100vh;
+            padding: 26px 18px 60px;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: auto;
+        }
+
+        /* Header */
+        header {
+            background: var(--yellow);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 18px;
+            padding: 22px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+        .brand p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #292524;
+            margin-top: 4px;
+        }
+        .tagline-pill {
+            background: var(--surface);
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Flash Messages */
+        .msg {
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .success { background: var(--mint); }
+        .error { background: var(--coral); }
+
+        /* Grid & Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+        .card {
+            background: var(--surface);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 16px;
+            padding: 22px;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e5e5e5;
+        }
+        .card-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .chip {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--lavender);
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            border-radius: 14px;
+            padding: 16px 20px;
+        }
+        .stat-card .label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #292524;
+        }
+        .stat-card .value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* Forms */
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: var(--border);
+            border-radius: 10px;
+            background: #fafaf9;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--ink);
+            outline: none;
+            transition: background 0.15s ease, box-shadow 0.15s ease;
+        }
+        input:focus, select:focus {
+            background: #fff;
+            box-shadow: 3px 3px 0px var(--ink);
+        }
+        input::placeholder {
+            color: #78716c;
+            font-weight: 400;
+        }
+
+        /* Checkboxes for Shared By */
+        .member-checks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .check-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            background: #fafaf9;
+        }
+        .check-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            margin: 0;
+        }
+        .check-left input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--ink);
+            cursor: pointer;
+            margin: 0;
+        }
+        .split-val-input {
+            width: 120px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* 3D Pressable Buttons */
+        button {
+            width: 100%;
+            padding: 11px 16px;
+            margin-top: 16px;
+            border: var(--border);
+            border-radius: 10px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #57534e;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        button:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px #57534e;
+        }
+        button:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #57534e;
+        }
+        .btn-accent {
+            background: var(--sky);
+            color: var(--ink);
+            box-shadow: 4px 4px 0px var(--ink);
+        }
+        .btn-accent:hover { box-shadow: 5px 5px 0px var(--ink); }
+        .btn-accent:active { box-shadow: 1px 1px 0px var(--ink); }
+
+        .btn-mini {
+            width: auto;
+            margin: 0;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            background: var(--mint);
+            color: var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+        .btn-mini:hover { box-shadow: 3px 3px 0px var(--ink); }
+
+        /* Group Selector */
+        .selector-bar { background: var(--sky); margin-bottom: 24px; }
+        .selector-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .selector-form select { flex: 1; min-width: 240px; background: #fff; }
+        .selector-form button { width: auto; min-width: 190px; margin-top: 0; }
+
+        /* Lists & Badges */
+        .item-list { list-style: none; }
+        .item-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            background: #fafaf9;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1.5px solid var(--ink);
+            white-space: nowrap;
+        }
+        .badge-pos { background: var(--mint); }
+        .badge-neg { background: var(--coral); }
+        .badge-zero { background: #e7e5e4; }
+        .badge-id { background: var(--yellow); }
+
+        .empty-state {
+            text-align: center;
+            padding: 16px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-style: italic;
+            border: 1.5px dashed #a8a29e;
+            border-radius: 10px;
+            background: #fafaf9;
+        }
+        .sub-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 18px 0 8px;
+            color: var(--muted);
+        }
+
+        /* Tables */
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            text-align: left;
+            padding: 11px 12px;
+            background: #f5f5f4;
+            border-bottom: 2px solid var(--ink);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 11px 12px;
+            border-bottom: 1.5px solid #e7e5e4;
+        }
+        tr:last-child td { border-bottom: none; }
+
+        .hidden { display: none; }
+        .hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="brand">
+            <h1>Hisaab.</h1>
+            <p>Split bills cleanly. Save friendships from awkward reminders.</p>
+        </div>
+        <div class="tagline-pill">No calculator. No drama.</div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="msg {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Group Selector -->
+    <div class="card selector-bar">
+        <div class="card-header" style="border-bottom-color: rgba(23,23,23,0.2);">
+            <h3>Pick Your Squad</h3>
+            <span class="chip" style="background: #fff;">Active View</span>
+        </div>
+        <form method="GET" action="/" class="selector-form">
+            <select name="group_id" required>
+                <option value="">-- Select a group to view hisaab --</option>
+                {% for g in all_groups %}
+                    <option value="{{ g.group_id }}" {% if g.group_id == selected_group_id %}selected{% endif %}>
+                        {{ g.group_name }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Open Group →</button>
+        </form>
+    </div>
+
+    <!-- Top Setup Cards -->
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <h3>Add New Member</h3>
+                <span class="chip">People</span>
+            </div>
+            <form method="POST" action="/add_member">
+                {% if selected_group_id %}
+                    <input type="hidden" name="group_id" value="{{ selected_group_id }}">
+                {% endif %}
+                <label>Member Name</label>
+                <input type="text" name="name" placeholder="Enter member name" required>
+                <label>Phone Number</label>
+                <input type="text" name="phone" placeholder="Enter 10-digit phone number" required>
+                <button type="submit">+ Add Member</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Create New Group</h3>
+                <span class="chip" style="background: var(--mint);">Groups</span>
+            </div>
+            <form method="POST" action="/create_group">
+                <label>Group Name</label>
+                <input type="text" name="group_name" placeholder="Enter group name" required>
+                <button type="submit">+ Create Group</button>
+            </form>
+        </div>
+    </div>
+
+    {% if selected_group_id %}
+    <!-- Summary Stats -->
+    <div class="grid-3">
+        <div class="stat-card" style="background: var(--lavender);">
+            <div class="label">Squad Members</div>
+            <div class="value">{{ members|length }}</div>
+        </div>
+        <div class="stat-card" style="background: var(--yellow);">
+            <div class="label">Total Group Spend</div>
+            <div class="value">₹{{ "%.2f"|format(reports.total_spent) }}</div>
+        </div>
+        <div class="stat-card" style="background: var(--mint);">
+            <div class="label">Pending Transfers</div>
+            <div class="value">{{ debt_list|length }}</div>
+        </div>
+    </div>
+
+    <!-- Members & Balances -->
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <h3>Group Members</h3>
+                <span class="chip">{{ members|length }} in squad</span>
+            </div>
+            <ul class="item-list">
+                {% for m in members %}
+                    <li>
+                        <strong>{{ m.member_name }}</strong>
+                        <span style="color:var(--muted); font-size:0.82rem;">{{ m.phone }}</span>
+                    </li>
+                {% else %}
+                    <div class="empty-state">Solo trip? Add some friends to this group first.</div>
+                {% endfor %}
+            </ul>
+
+            {% if available_members %}
+            <form method="POST" action="/add_member_to_group" style="margin-top: 14px;">
+                <input type="hidden" name="group_id" value="{{ selected_group_id }}">
+                <label>Add Existing Member</label>
+                <select name="member_id" required>
+                    <option value="">-- Choose a person to add --</option>
+                    {% for m in available_members %}
+                        <option value="{{ m.member_id }}">{{ m.member_name }} ({{ m.phone }})</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-accent">+ Add to Group</button>
+            </form>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Who Owes What</h3>
+                <span class="chip" style="background: var(--coral);">Live Math</span>
+            </div>
+            <ul class="item-list">
+                {% for b in balance_list %}
+                    <li>
+                        <strong>{{ b.member_name }}</strong>
+                        {% if b.net_balance > 0 %}
+                            <span class="badge badge-pos">+ ₹{{ "%.2f"|format(b.net_balance) }} (gets back)</span>
+                        {% elif b.net_balance < 0 %}
+                            <span class="badge badge-neg">- ₹{{ "%.2f"|format(-b.net_balance) }} (owes)</span>
+                        {% else %}
+                            <span class="badge badge-zero">All clear</span>
+                        {% endif %}
+                    </li>
+                {% else %}
+                    <div class="empty-state">Nothing to calculate yet. Peace and harmony.</div>
+                {% endfor %}
+            </ul>
+
+            <div class="sub-title">Shortest Way to Settle</div>
+            <ul class="item-list">
+                {% for t in debt_list %}
+                    <li>
+                        <span><strong>{{ t.from_name }}</strong> pays <strong>{{ t.to_name }}</strong></span>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="badge badge-id">₹{{ "%.2f"|format(t.amount) }}</span>
+                            <form method="POST" action="/record_settlement" style="margin:0;">
+                                <input type="hidden" name="group_id" value="{{ selected_group_id }}">
+                                <input type="hidden" name="paid_by" value="{{ t.from_id }}">
+                                <input type="hidden" name="paid_to" value="{{ t.to_id }}">
+                                <input type="hidden" name="amount" value="{{ t.amount }}">
+                                <input type="hidden" name="settled_on" value="{{ today }}">
+                                <button type="submit" class="btn-mini">Mark Paid ✓</button>
+                            </form>
+                        </div>
+                    </li>
+                {% else %}
+                    <div class="empty-state">Zero pending debts. Buy yourself a chai.</div>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Add Expense & Manual Settlement -->
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <h3>Add Expense</h3>
+                <span class="chip" style="background: var(--yellow);">Spend</span>
+            </div>
+            {% if members %}
+            <form method="POST" action="/add_expense">
+                <input type="hidden" name="group_id" value="{{ selected_group_id }}">
+
+                <label>Paid By</label>
+                <select name="paid_by" required>
+                    <option value="">-- Select who paid --</option>
+                    {% for m in members %}
+                        <option value="{{ m.member_id }}">{{ m.member_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Expense Title</label>
+                <input type="text" name="title" placeholder="Enter what you spent on" required>
+
+                <label>Category</label>
+                <select name="category">
+                    {% for c in categories %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Total Amount (₹)</label>
+                <input type="number" step="0.01" name="amount" placeholder="Enter total amount" required>
+
+                <label>Expense Date</label>
+                <input type="date" name="expense_date" value="{{ today }}" required>
+
+                <label>Split Type</label>
+                <select name="split_type" id="splitType" onchange="updateSplitInputs()">
+                    <option value="equal">Equal Split</option>
+                    <option value="exact">Exact Amounts (₹)</option>
+                    <option value="percent">Percentage (%)</option>
+                </select>
+
+                <label>Shared By</label>
+                <div class="member-checks">
+                    {% for m in members %}
+                    <div class="check-row">
+                        <label class="check-left">
+                            <input type="checkbox" name="selected_members" value="{{ m.member_id }}" checked>
+                            {{ m.member_name }}
+                        </label>
+                        <input type="number" step="0.01" name="split_val_{{ m.member_id }}" class="split-val-input hidden" placeholder="Amount">
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="hint" id="splitHint">Everyone ticked will share the bill equally.</div>
+
+                <button type="submit">+ Save Expense</button>
+            </form>
+            {% else %}
+                <div class="empty-state">Add at least one member to this group before logging expenses.</div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Record Settlement</h3>
+                <span class="chip" style="background: var(--mint);">Clear Udhaari</span>
+            </div>
+            {% if members|length >= 2 %}
+            <form method="POST" action="/record_settlement">
+                <input type="hidden" name="group_id" value="{{ selected_group_id }}">
+
+                <label>Paid By</label>
+                <select name="paid_by" required>
+                    <option value="">-- Who paid --</option>
+                    {% for m in members %}
+                        <option value="{{ m.member_id }}">{{ m.member_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Paid To</label>
+                <select name="paid_to" required>
+                    <option value="">-- Who received --</option>
+                    {% for m in members %}
+                        <option value="{{ m.member_id }}">{{ m.member_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Amount Paid (₹)</label>
+                <input type="number" step="0.01" name="amount" placeholder="Enter settlement amount" required>
+
+                <label>Settlement Date</label>
+                <input type="date" name="settled_on" value="{{ today }}" required>
+
+                <button type="submit" class="btn-accent">✓ Record Settlement</button>
+            </form>
+            {% else %}
+                <div class="empty-state">Need at least 2 members to record a settlement.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Expense History -->
+    <div class="card" style="margin-bottom: 22px;">
+        <div class="card-header">
+            <h3>Expense History</h3>
+            <span class="chip">{{ expense_list|length }} records</span>
+        </div>
+        {% if expense_list %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Paid By</th>
+                        <th>Split</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in expense_list %}
+                    <tr>
+                        <td>{{ e.expense_date }}</td>
+                        <td><strong>{{ e.title }}</strong></td>
+                        <td><span class="badge badge-id">{{ e.category }}</span></td>
+                        <td><strong>₹{{ e.amount }}</strong></td>
+                        <td>{{ e.paid_by_name }}</td>
+                        <td style="text-transform: capitalize;">{{ e.split_type }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty-state">No expenses yet. Either everyone is rich or nobody brought their wallet.</div>
+        {% endif %}
+    </div>
+
+    <!-- Settlement History -->
+    <div class="card" style="margin-bottom: 22px;">
+        <div class="card-header">
+            <h3>Settlement History</h3>
+            <span class="chip" style="background: var(--mint);">{{ settlement_list|length }} records</span>
+        </div>
+        {% if settlement_list %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Paid By</th>
+                        <th>Paid To</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in settlement_list %}
+                    <tr>
+                        <td>{{ s.settled_on }}</td>
+                        <td><strong>{{ s.paid_by_name }}</strong></td>
+                        <td><strong>{{ s.paid_to_name }}</strong></td>
+                        <td><span class="badge badge-pos">₹{{ s.amount }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty-state">No settlements recorded yet. Friendship status: waiting for UPI screenshot.</div>
+        {% endif %}
+    </div>
+
+    <!-- Reports Section (Guide Section 9) -->
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <h3>Spending by Category</h3>
+                <span class="chip" style="background: var(--yellow);">Report</span>
+            </div>
+            {% if reports.by_category %}
+            <ul class="item-list">
+                {% for c in reports.by_category %}
+                    <li>
+                        <strong>{{ c.category }}</strong>
+                        <span class="badge badge-id">₹{{ "%.2f"|format(c.total) }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+                <div class="empty-state">No category data yet.</div>
+            {% endif %}
+
+            <div class="sub-title">Top 3 Biggest Expenses</div>
+            {% if reports.top_expenses %}
+            <ul class="item-list">
+                {% for t in reports.top_expenses %}
+                    <li>
+                        <span><strong>{{ t.title }}</strong> <span style="color:var(--muted); font-size:0.8rem;">({{ t.paid_by_name }})</span></span>
+                        <span class="badge badge-neg">₹{{ "%.2f"|format(t.amount) }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+                <div class="empty-state">No expenses to rank yet.</div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Member Summary</h3>
+                <span class="chip" style="background: var(--lavender);">Report</span>
+            </div>
+            {% if reports.member_summary %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Paid</th>
+                            <th>Share</th>
+                            <th>Diff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in reports.member_summary %}
+                        <tr>
+                            <td><strong>{{ r.member_name }}</strong></td>
+                            <td>₹{{ "%.2f"|format(r.paid) }}</td>
+                            <td>₹{{ "%.2f"|format(r.share) }}</td>
+                            <td><strong>₹{{ "%.2f"|format(r.difference) }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty-state">No summary yet.</div>
+            {% endif %}
+
+            <div class="sub-title">Spending by Day</div>
+            {% if reports.by_day %}
+            <ul class="item-list">
+                {% for d in reports.by_day %}
+                    <li>
+                        <span>{{ d.expense_date }}</span>
+                        <span class="badge badge-zero">₹{{ "%.2f"|format(d.total) }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+                <div class="empty-state">No daily spend data yet.</div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function updateSplitInputs() {
+        const type = document.getElementById("splitType").value;
+        const inputs = document.querySelectorAll(".split-val-input");
+        const hint = document.getElementById("splitHint");
+
+        inputs.forEach(input => {
+            if (type === "equal") {
+                input.classList.add("hidden");
+                input.value = "";
+            } else {
+                input.classList.remove("hidden");
+                input.placeholder = type === "exact" ? "Amount (₹)" : "Percent (%)";
+            }
+        });
+
+        if (type === "equal") {
+            hint.textContent = "Everyone ticked will share the bill equally.";
+        } else if (type === "exact") {
+            hint.textContent = "Enter the exact amount for each ticked person (must match total).";
+        } else {
+            hint.textContent = "Enter the percentage for each ticked person (must add up to 100%).";
+        }
+    }
+</script>
+</body>
+</html>
